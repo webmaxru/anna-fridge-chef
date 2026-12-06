@@ -1,0 +1,45 @@
+{
+  "schema": 4,
+  "required_executas": [
+    {
+      "tool_id": "tool-dev-fridge-chef"
+    }
+  ],
+  "tags": [
+    "cooking",
+    "recipes",
+    "dinner",
+    "food"
+  ],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Fridge Chef",
+        "default": true,
+        "default_size": {
+          "w": 520,
+          "h": 720
+        },
+        "min_size": {
+          "w": 340,
+          "h": 480
+        }
+      }
+    ],
+    "csp_overrides": {},
+    "state_merge": "last_writer_wins"
+  },
+  "dev": {
+    "fixtures": [
+      "fixtures/*.jsonl"
+    ],
+    "seed_storage": {},
+    "user_id": 1
+  }
+}

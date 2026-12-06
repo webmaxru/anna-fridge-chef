@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fridge Chef</title>
+<link rel="stylesheet" href="./style.css" />
+<script src="./app.js" type="module"></script>
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1 data-i18n="title">Fridge Chef</h1>
+    <select id="lang" aria-label="Language"><option value="en">EN</option><option value="nb">NO</option></select>
+  </header>
+  <nav id="tabs">
+    <button data-tab="cook" class="active" data-i18n="tabCook">Cook</button>
+    <button data-tab="favs" data-i18n="tabFavs">Favorites</button>
+  </nav>
+
+  <section id="cook">
+    <div id="step-input">
+      <label class="photo"><input id="photo" type="file" accept="image/*" capture="environment" hidden />
+        <span data-i18n="addPhoto">Add a photo of your fridge or pantry</span></label>
+      <img id="preview" alt="" hidden />
+      <textarea id="typed" rows="3" data-i18n-ph="typedPh" placeholder="Or type what you have: eggs, spinach, rice..."></textarea>
+      <div class="row">
+        <label><span data-i18n="diet">Diet</span>
+          <select id="diet"><option value="">Any</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Lactose-free</option><option>Low-carb</option></select></label>
+        <label><span data-i18n="time">Time</span>
+          <select id="mins"><option value="20">20 min</option><option value="30" selected>30 min</option><option value="60">60 min</option></select></label>
+        <label><span data-i18n="servings">Servings</span>
+          <input id="servings" type="number" min="1" max="12" value="2" /></label>
+      </div>
+      <input id="avoid" data-i18n-ph="avoidPh" placeholder="Avoid (allergies, dislikes)" />
+      <button id="detect" class="primary" data-i18n="detect">Find ingredients</button>
+    </div>
+
+    <div id="step-chips" hidden>
+      <h2 data-i18n="found">What I found. Edit if needed.</h2>
+      <div id="chips"></div>
+      <div class="row"><input id="addIng" data-i18n-ph="addPh" placeholder="Add ingredient" /><button id="addBtn">+</button></div>
+      <div class="row"><button id="back1" data-i18n="back">Back</button><button id="suggest" class="primary" data-i18n="suggest">Suggest dinners</button></div>
+    </div>
+
+    <div id="step-options" hidden>
+      <h2 data-i18n="options">Pick tonight's dinner</h2>
+      <div id="optionList"></div>
+      <button id="back2" data-i18n="back">Back</button>
+    </div>
+
+    <div id="step-recipe" hidden>
+      <article id="recipe"></article>
+      <div class="row"><button id="back3" data-i18n="back">Back</button><button id="fav" data-i18n="save">Save</button></div>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section id="favs" hidden><div id="favList"></div></section>
+  <footer data-i18n="disclaimer">Check for allergens and cook meat, fish and eggs thoroughly. AI suggestions can be wrong. Use your judgment on food safety.</footer>
+</main>
+</body>
+</html>
