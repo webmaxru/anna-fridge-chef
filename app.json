@@ -1,6 +1,7 @@
 {
   "name": "Fridge Chef",
   "tagline": "Photo of your fridge in, tonight's dinner out.",
-  "description": "Snap your fridge or type what you have. Fridge Chef spots the ingredients, suggests three dinners you can make now, and gives you the full recipe, steps, timing, substitutions and a shopping list for anything missing. Save favorites and set diet, time and servings. English and Norwegian.",
-  "category": "lifestyle"
+  "description": "Snap a photo of your fridge or pantry, or just type what you have. Fridge Chef spots the ingredients, lets you fix the list, and suggests three dinners you can cook now. Pick one and get the full recipe: what you have, what is missing (with a copy-to-clipboard shopping list), step-by-step instructions and substitutions.\n\n- Photo or typed list, in English or Norwegian\n- Set diet, cooking time, servings and things to avoid\n- Edit the detected ingredients before cooking\n- Save favorite recipes\n- Uses your Anna credits for the AI calls (usually 2 to 3 per dinner)\n\nAI suggestions can be wrong. Check for allergens and cook meat, fish and eggs thoroughly.",
+  "category": "lifestyle",
+  "slug": "fridge-chef"
 }

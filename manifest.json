@@ -1,10 +1,6 @@
 {
   "schema": 4,
-  "required_executas": [
-    {
-      "tool_id": "tool-dev-fridge-chef"
-    }
-  ],
+  "required_executas": [],
   "tags": [
     "cooking",
     "recipes",
