@@ -9,6 +9,7 @@ const I18N = {
     avoidPh: "Avoid (allergies, dislikes)", detect: "Find ingredients", found: "What I found. Edit if needed.",
     addPh: "Add ingredient", back: "Back", suggest: "Suggest dinners", options: "Pick tonight's dinner", save: "Save",
     saved: "Saved", missing: "Missing (shopping list)", steps: "Steps", have: "You have", subs: "Substitutions",
+    copyList: "Copy shopping list", copied: "Copied",
     noFavs: "No saved recipes yet.", needInput: "Add a photo or type some ingredients first.",
     working: "Working...", err: "Something went wrong. Try again.", quota: "You are out of credits for now.",
     noIng: "I could not find ingredients. Type them in.", remove: "Remove",
@@ -18,6 +19,7 @@ const I18N = {
     avoidPh: "Unngå (allergier, misliker)", detect: "Finn ingredienser", found: "Dette fant jeg. Rediger om nødvendig.",
     addPh: "Legg til ingrediens", back: "Tilbake", suggest: "Foreslå middag", options: "Velg kveldens middag", save: "Lagre",
     saved: "Lagret", missing: "Mangler (handleliste)", steps: "Fremgangsmåte", have: "Du har", subs: "Erstatninger",
+    copyList: "Kopier handleliste", copied: "Kopiert",
     noFavs: "Ingen lagrede oppskrifter ennå.", needInput: "Legg til et bilde eller skriv noen ingredienser først.",
     working: "Jobber...", err: "Noe gikk galt. Prøv igjen.", quota: "Du har ikke flere kreditter akkurat nå.",
     noIng: "Fant ingen ingredienser. Skriv dem inn.", remove: "Fjern",
@@ -136,7 +138,8 @@ function list(arr, tag) { return `<${tag}>${(arr || []).map((x) => `<li>${esc(x)
 function renderRecipe(r = current, el = $("recipe")) {
   el.innerHTML = `<h2>${esc(r.name)}</h2><p>${esc(r.minutes)} min, ${esc(r.servings)} ${esc(t("servings").toLowerCase())}</p>` +
     `<h3>${esc(t("have"))}</h3>${list(r.uses, "ul")}` +
-    ((r.missing || []).length ? `<h3 class="miss">${esc(t("missing"))}</h3>${list(r.missing, "ul")}` : "") +
+    ((r.missing || []).length ? `<h3 class="miss">${esc(t("missing"))}</h3>${list(r.missing, "ul")}` +
+      (el === $("recipe") ? `<button id="copyList">${esc(t("copyList"))}</button>` : "") : "") +
     `<h3>${esc(t("steps"))}</h3>${list(r.steps, "ol")}` +
     ((r.substitutions || []).length ? `<h3>${esc(t("subs"))}</h3>${list(r.substitutions, "ul")}` : "");
 }
@@ -182,6 +185,11 @@ function wire() {
   $("fav").onclick = async () => {
     if (!current) return;
     favs = [current, ...favs.filter((f) => f.name !== current.name)]; await saveFavs(); setStatus(t("saved")); renderFavs();
+  };
+  $("recipe").onclick = async (e) => {
+    if (e.target.id !== "copyList" || !current) return;
+    try { await navigator.clipboard.writeText((current.missing || []).map((x) => "- " + x).join("\n")); setStatus(t("copied")); }
+    catch { setStatus(t("err")); }
   };
   $("favList").onclick = async (e) => { const i = e.target.dataset?.del; if (i !== undefined) { favs.splice(Number(i), 1); await saveFavs(); renderFavs(); } };
   document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => {
