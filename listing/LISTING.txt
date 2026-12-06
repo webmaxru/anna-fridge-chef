@@ -1,0 +1,29 @@
+FRIDGE CHEF: Anna listing package (draft, nothing submitted)
+
+Name: Fridge Chef
+Slug: fridge-chef (cannot change after creation)
+Category: lifestyle
+Tagline (max 160): Photo of your fridge in, tonight's dinner out.
+Tags (manifest): cooking, recipes, dinner, food
+
+Long description:
+Snap a photo of your fridge or pantry, or just type what you have. Fridge Chef spots the ingredients, lets you fix the list, and suggests three dinners you can cook now. Pick one and get the full recipe: ingredients you have, what is missing (with a copy-to-clipboard shopping list), step-by-step instructions and substitutions.
+
+- Photo or typed list, in English or Norwegian
+- Set diet, cooking time, servings and things to avoid
+- Edit the detected ingredients before cooking
+- Save favorite recipes
+- Uses your Anna credits for the AI calls (usually 2 to 3 per dinner)
+
+AI suggestions can be wrong. Check for allergens and cook meat, fish and eggs thoroughly.
+
+Version changelog (v0.1.2): First release. Photo and text ingredient input, 3 dinner suggestions, full recipe, shopping list copy, favorites, English and Norwegian.
+
+Assets (attached as images): logo 512x512, cover 1200x630, screenshots 1 to 5.
+Not set (optional, needs a URL): homepage, support, privacy. Suggest pointing support to the GitHub repo issues once he is fine with that.
+
+Honest notes:
+- Screenshots are real renders of the app UI with sample AI answers, not live model output (I could not run a live model).
+- The app has not run against Anna's real runtime yet. Anna's strict validator passes.
+- Photos are resized to 1280px and sent only to Anna's model call. The app stores only saved favorites and language choice in Anna storage.
+- Share link is not built.

@@ -1,6 +1,5 @@
 import { AnnaAppRuntime } from "/static/anna-apps/_sdk/latest/index.js";
 
-const TOOL_ID = "tool-dev-fridge-chef";
 const $ = (id) => document.getElementById(id);
 
 const I18N = {
@@ -80,11 +79,8 @@ async function detect() {
 }
 
 async function normalize(list) {
-  const clean = list.map((s) => String(s).trim()).filter(Boolean);
-  try {
-    const { result } = await anna.tools.invoke({ tool_id: TOOL_ID, method: "normalize_ingredients", args: { items: clean } });
-    return result?.data?.items ?? result?.items ?? dedupe(clean);
-  } catch { return dedupe(clean); }
+  const clean = list.map((s) => String(s).replace(/\s+/g, " ").trim().slice(0, 60)).filter(Boolean);
+  return dedupe(clean).slice(0, 60);
 }
 function dedupe(a) { const seen = new Set(); return a.filter((x) => { const k = x.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }); }
 
