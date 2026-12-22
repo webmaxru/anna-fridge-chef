@@ -4,60 +4,132 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fridge Chef</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="./style.css" />
 <script src="./app.js" type="module"></script>
 </head>
 <body>
 <main id="app">
   <header>
-    <h1 data-i18n="title">Fridge Chef</h1>
+    <h1 data-i18n="app">Fridge Chef</h1>
     <select id="lang" aria-label="Language"><option value="en">EN</option><option value="nb">NO</option></select>
   </header>
-  <nav id="tabs">
-    <button data-tab="cook" class="active" data-i18n="tabCook">Cook</button>
-    <button data-tab="favs" data-i18n="tabFavs">Favorites</button>
+
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="pantry" class="active" data-i18n="tabPantry">Pantry</button>
+    <button role="tab" data-tab="cook" data-i18n="tabCook">Cook</button>
+    <button role="tab" data-tab="shopping" data-i18n="tabShopping">Shopping</button>
+    <button role="tab" data-tab="more" data-i18n="tabMore">More</button>
   </nav>
 
-  <section id="cook">
-    <div id="step-input">
-      <label class="photo"><input id="photo" type="file" accept="image/*" capture="environment" hidden />
-        <span data-i18n="addPhoto">Add a photo of your fridge or pantry</span></label>
-      <img id="preview" alt="" hidden />
-      <textarea id="typed" rows="3" data-i18n-ph="typedPh" placeholder="Or type what you have: eggs, spinach, rice..."></textarea>
-      <div class="row">
-        <label><span data-i18n="diet">Diet</span>
-          <select id="diet"><option value="">Any</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Lactose-free</option><option>Low-carb</option></select></label>
-        <label><span data-i18n="time">Time</span>
-          <select id="mins"><option value="20">20 min</option><option value="30" selected>30 min</option><option value="60">60 min</option></select></label>
-        <label><span data-i18n="servings">Servings</span>
-          <input id="servings" type="number" min="1" max="12" value="2" /></label>
+  <section id="view-pantry" role="tabpanel">
+    <h2 data-i18n="pantryTitle">What is in the kitchen</h2>
+    <p class="intro" data-i18n="pantryIntro">Add what you have.</p>
+
+    <div class="add-box">
+      <input id="addName" list="ingList" data-i18n-ph="addPh" placeholder="Add an ingredient" autocomplete="off" />
+      <datalist id="ingList"></datalist>
+      <div class="add-row">
+        <label class="field small"><span data-i18n="qty">Amount</span><input id="addQty" inputmode="decimal" /></label>
+        <label class="field small"><span data-i18n="unit">Unit</span><select id="addUnit"></select></label>
+        <label class="field small"><span data-i18n="bestBefore">Best before</span><input id="addBest" type="date" /></label>
+        <button id="addBtn" class="primary" data-i18n="add">Add</button>
       </div>
-      <input id="avoid" data-i18n-ph="avoidPh" placeholder="Avoid (allergies, dislikes)" />
-      <button id="detect" class="primary" data-i18n="detect">Find ingredients</button>
     </div>
 
-    <div id="step-chips" hidden>
-      <h2 data-i18n="found">What I found. Edit if needed.</h2>
-      <div id="chips"></div>
-      <div class="row"><input id="addIng" data-i18n-ph="addPh" placeholder="Add ingredient" /><button id="addBtn">+</button></div>
-      <div class="row"><button id="back1" data-i18n="back">Back</button><button id="suggest" class="primary" data-i18n="suggest">Suggest dinners</button></div>
-    </div>
-
-    <div id="step-options" hidden>
-      <h2 data-i18n="options">Pick tonight's dinner</h2>
-      <div id="optionList"></div>
-      <button id="back2" data-i18n="back">Back</button>
-    </div>
-
-    <div id="step-recipe" hidden>
-      <article id="recipe"></article>
-      <div class="row"><button id="back3" data-i18n="back">Back</button><button id="fav" data-i18n="save">Save</button></div>
-    </div>
-    <p id="status" role="status"></p>
+    <p class="count" id="pantryCount"></p>
+    <div id="pantryList"></div>
   </section>
 
-  <section id="favs" hidden><div id="favList"></div></section>
-  <footer data-i18n="disclaimer">Check for allergens and cook meat, fish and eggs thoroughly. AI suggestions can be wrong. Use your judgment on food safety.</footer>
+  <section id="view-cook" role="tabpanel" hidden>
+    <h2 data-i18n="cookTitle">What you can cook</h2>
+    <div class="filters">
+      <label class="field"><span data-i18n="diet">Diet</span>
+        <select id="diet">
+          <option value="" data-i18n="anyDiet">Any</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="gluten-free">Gluten-free</option>
+          <option value="lactose-free">Lactose-free</option>
+          <option value="low-carb">Low carb</option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="maxTime">Max time</span>
+        <select id="maxTime">
+          <option value="0" data-i18n="anyTime">Any time</option>
+          <option value="20">20 min</option>
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60">60 min</option>
+        </select>
+      </label>
+      <label class="field"><span data-i18n="servings">Servings</span>
+        <input id="serves" type="number" min="1" max="12" value="2" inputmode="numeric" />
+      </label>
+    </div>
+    <p class="hint" data-i18n="cookHint"></p>
+    <div id="cookList"></div>
+  </section>
+
+  <section id="view-shopping" role="tabpanel" hidden>
+    <h2 data-i18n="shoppingTitle">Shopping list</h2>
+    <p class="count" id="shopCount"></p>
+    <div id="shopList"></div>
+    <textarea id="copyFallback" class="copy-fallback" rows="6" readonly hidden></textarea>
+    <div class="row-actions">
+      <button id="copyList" data-i18n="copy">Copy list</button>
+      <button id="clearDone" class="ghost" data-i18n="clearDone">Clear ticked</button>
+    </div>
+  </section>
+
+  <section id="view-more" role="tabpanel" hidden>
+    <h2 data-i18n="moreTitle">AI, when you want it</h2>
+    <p class="intro" data-i18n="moreIntro"></p>
+
+    <div class="ai-card">
+      <h3 data-i18n="photoTitle">Read a photo of the fridge</h3>
+      <p data-i18n="photoHelp"></p>
+      <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+      <div class="row-actions">
+        <label class="button" for="photoInput" data-i18n="photoPick">Choose a photo</label>
+        <button id="photoRead" class="primary" disabled data-i18n="photoRead">Read the photo</button>
+      </div>
+      <img id="photoPreview" alt="" hidden />
+      <p class="cost" id="photoCost"></p>
+      <div id="found" class="found" hidden></div>
+    </div>
+
+    <div class="ai-card">
+      <h3 data-i18n="inventTitle">Invent a dish from what I have</h3>
+      <p data-i18n="inventHelp"></p>
+      <button id="inventRun" class="primary" data-i18n="inventRun">Invent a dish</button>
+      <p class="cost" id="inventCost"></p>
+    </div>
+
+    <div class="ai-card">
+      <h3 data-i18n="adaptTitle">Adapt a saved recipe</h3>
+      <p data-i18n="adaptHelp"></p>
+      <button id="adaptRun" class="primary" data-i18n="adaptRun">Adapt the saved recipe</button>
+      <p class="cost" id="adaptCost"></p>
+    </div>
+
+    <div id="confirm" class="confirm" hidden></div>
+
+    <h3 data-i18n="savedTitle">Saved recipes</h3>
+    <div id="savedList"></div>
+  </section>
+
+  <section id="view-recipe" role="tabpanel" hidden>
+    <div id="recipeBody"></div>
+  </section>
+
+  <div id="busy" class="busy" hidden>
+    <span data-i18n="working">Working</span>
+    <button id="stopBtn" class="ghost small" data-i18n="stopWaiting">Stop waiting</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer data-i18n="disclaimer"></footer>
 </main>
 </body>
 </html>
